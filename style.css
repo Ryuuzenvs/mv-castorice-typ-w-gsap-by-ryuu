@@ -1,0 +1,118 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; /* Mengatur tata letak menjadi kolom */
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    height: 100vh;
+    overflow: hidden; /* Penting untuk animasi */
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+}
+
+#video-container {
+    position: relative;
+    width: 56.25vmin; /* 9:16 rasio */
+    height: 100vmin;
+    overflow: hidden;
+    display: flex; /* Untuk menempatkan lirik di tengah */
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-element {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Semua foto dimulai tidak terlihat */
+    transform: scale(1.05); /* Sedikit zoom untuk efek awal */
+}
+
+#lyrics-container {
+    position: relative;
+    z-index: 10; /* Pastikan lirik di atas foto */
+    text-align: center;
+    padding: 20px;
+}
+
+.lyric-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 3rem); /* Ukuran font responsif */
+    font-weight: 700;
+    color: #fff;
+    margin: 10px 0;
+    opacity: 0; /* Lirik dimulai tidak terlihat */
+    transform: translateY(20px); /* Sedikit geser ke bawah untuk efek slide-up */
+	/* Tambahan untuk teks outline/shadow */
+    text-shadow: 
+      -1px -1px 0 #000,  
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      1px 1px 0 #000;
+}
+
+#startButton {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#replayButton {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#startButton:hover {
+    background-color: #0056b3;
+}
+#credits-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden; /* Sembunyikan elemen secara default */
+    transition: opacity 0.5s ease;
+    z-index: 20;
+}
+
+#credits-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#credits-container a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    margin: 10px 0;
+    transition: color 0.3s ease;
+}
+
+#credits-container a:hover {
+    color: #00aaff;
+}
